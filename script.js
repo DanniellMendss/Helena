@@ -1,42 +1,63 @@
 /**
- * Fullscreen Video — Autoplay Guarantee
- * Ensures the video plays automatically on all browsers/devices.
+ * Fullscreen Video — Autoplay & Sound Toggle
  */
 
 (function () {
   'use strict';
 
   const video = document.getElementById('bg-video');
+  const toggleBtn = document.getElementById('sound-toggle');
+  const iconMuted = document.getElementById('icon-muted');
+  const iconUnmuted = document.getElementById('icon-unmuted');
 
   if (!video) return;
 
-  /**
-   * Attempt to play the video.
-   * On mobile browsers, autoplay only works when muted — this ensures it.
-   */
+  /* ── Autoplay guarantee ── */
+
   function tryPlay() {
     const playPromise = video.play();
-
     if (playPromise !== undefined) {
       playPromise.catch(function () {
-        // If autoplay is blocked, ensure muted and retry
         video.muted = true;
         video.play();
       });
     }
   }
 
-  // Play as soon as the video has enough data
   if (video.readyState >= 3) {
     tryPlay();
   } else {
     video.addEventListener('canplay', tryPlay, { once: true });
   }
 
-  // Also try on page visibility change (tab switch back)
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && video.paused) {
       tryPlay();
     }
   });
+
+  /* ── Sound toggle ── */
+
+  function updateIcon() {
+    if (video.muted) {
+      iconMuted.style.display = '';
+      iconUnmuted.style.display = 'none';
+      toggleBtn.setAttribute('aria-label', 'Ativar som');
+      toggleBtn.setAttribute('title', 'Ativar som');
+    } else {
+      iconMuted.style.display = 'none';
+      iconUnmuted.style.display = '';
+      toggleBtn.setAttribute('aria-label', 'Desativar som');
+      toggleBtn.setAttribute('title', 'Desativar som');
+      // Stop pulse animation after unmuting
+      toggleBtn.style.animation = 'none';
+    }
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      video.muted = !video.muted;
+      updateIcon();
+    });
+  }
 })();

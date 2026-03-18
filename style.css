@@ -103,3 +103,70 @@ html, body {
   0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
   50%      { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
 }
+
+/* ========================================
+   Responsive — Mobile (≤ 480px)
+   ======================================== */
+
+@media (max-width: 480px) {
+  #sound-toggle {
+    bottom: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    /* Respect safe-area for notched phones (iPhone X+) */
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    right: calc(16px + env(safe-area-inset-right));
+  }
+
+  #sound-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ========================================
+   Responsive — Tablets (481px – 768px)
+   ======================================== */
+
+@media (min-width: 481px) and (max-width: 768px) {
+  #sound-toggle {
+    bottom: 20px;
+    right: 20px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* ========================================
+   Responsive — Landscape Mobile
+   ======================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  #sound-toggle {
+    bottom: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  #sound-toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* ========================================
+   Safe area insets — Notched phones
+   ======================================== */
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  .video-container {
+    /* Extend behind system UI on notched devices */
+    padding:
+      env(safe-area-inset-top)
+      env(safe-area-inset-right)
+      env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+  }
+}
